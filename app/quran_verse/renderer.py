@@ -543,11 +543,12 @@ def build_dynamic_quran_visual_track(total_dur: float, temp_dir: str, video_slot
     logger.info(f"✅ Dynamic Quran Master Visual Track built successfully: {master_visual_path}")
     return master_visual_path
 
-def render_quran_verse_video(verse_data: dict, audio_data: dict, output_dir: str = "data/output", video_slot: int = None, clean_video: bool = True) -> str:
+def render_quran_verse_video(verse_data: dict, audio_data: dict, output_dir: str = "data/output", video_slot: int = None, clean_video: bool = False) -> str:
     """
     Renders end-to-end 1080x1920 vertical video with dynamic 15-20s cuts.
-    When clean_video is True (default), renders 100% clean cinematic live-motion footage
-    with zero on-screen text, subtitles, badges, or overlays.
+    By default (clean_video=False), renders centered English translation subtitles
+    with STRICTLY ZERO reciter names and ZERO Surah/ayah badges on screen.
+    When clean_video is True, renders 100% clean footage with zero subtitles.
     Returns path to rendered MP4 video.
     """
     os.makedirs(output_dir, exist_ok=True)

@@ -12,9 +12,13 @@
   - **No video is ever forced to start with a specific clip, image, or fixed opening scene.** Visuals start dynamically and naturally from the selected rotation.
   - Never hold a single scene or loop 1 clip on itself.
 
-## 2. Clean Video & Metadata Standards (Strict Mandate)
-- **100% Clean Video (Zero On-Screen Text)**: For all Quran recitation videos, strictly zero on-screen text, zero subtitles (no Arabic, no English, no Bengali), zero gradient darkening overlays, and zero badges. Only pure, pristine 1080x1920 60 FPS live-motion nature footage.
-- **Zero Reciter & Verse Names in Metadata**: STRICTLY ZERO reciter names (no "Alafasy", no "Dossari", etc.), ZERO Surah names (no "Surah ..."), and ZERO verse numbers in titles, descriptions, and tags across all videos.
+## 2. Subtitle & Metadata Standards (Only Subtitle, Zero Names)
+- **Only Subtitle on Screen (English Translation Only)**:
+  - Centered English translation subtitles (`\pos(540,960)`) in clear font (Segoe UI, 58pt) with Royal Gold highlights (`&H0015CCFA&`) on sacred words.
+  - Max 1–2 lines per card, cleanly chunked into natural recitation clauses.
+- **STRICTLY ZERO Surah Names, Ayah Numbers, or Reciter Names**:
+  - **On-Screen**: Strictly ZERO Surah names, ZERO Ayah numbers, ZERO reciter names, and ZERO header badges. Only the centered English subtitle appears over the video.
+  - **Metadata (Titles, Descriptions, Tags)**: Strictly ZERO reciter names (no "Alafasy", no "Dossari", etc.), ZERO Surah names (no "Surah ..."), and ZERO verse numbers in titles, descriptions, and tags across all videos.
   - *Title format*: `{Emotional Curiosity Hook} #Shorts #Quran`
   - *Description format*: Emotional curiosity hook, sacred Arabic verses and unfiltered English translation, authentic Hadith on sharing goodness, and universal tags.
   - *Tags*: Strictly universal high-ranking Islamic/Quran tags (zero reciter tags, zero Surah tags).

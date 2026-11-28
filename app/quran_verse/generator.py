@@ -244,8 +244,8 @@ def generate_quran_verse_video(
     # 4. Generate Metadata
     metadata = generate_quran_metadata(verse_data, audio_data)
 
-    # 5. Render Video (1080x1920 60FPS) Clean Video (Zero on-screen text/overlays)
-    video_path = render_quran_verse_video(verse_data, audio_data, video_slot=video_slot, clean_video=True)
+    # 5. Render Video (1080x1920 60FPS) with Centered English Subtitles (Zero Surah/Ayah badges, zero reciter names)
+    video_path = render_quran_verse_video(verse_data, audio_data, video_slot=video_slot, clean_video=False)
 
     # 6. Extract a clean thumbnail frame at t=3.0s from the rendered video
     thumbnail_path = None
@@ -270,13 +270,15 @@ def generate_quran_verse_video(
 
     # Mandatory Final Video Gemini Verification Gate (Passes 1 to 4)
     from app.quality.triple_gemini_verifier import verify_full_video_3x
-    logger.info(f"🛡️ Running Full Video Gemini Verification Gate on {video_path} (Clean Video Mode)...")
+    logger.info(f"🛡️ Running Full Video Gemini Verification Gate on {video_path}...")
+    temp_dir = os.path.join("data", "temp", "quran_render_run")
+    ass_subtitle_path = os.path.join(temp_dir, "quran_subtitles.ass")
     verified, audit_report = verify_full_video_3x(
         video_path=video_path,
-        ass_subtitle_path=None,
+        ass_subtitle_path=ass_subtitle_path if os.path.exists(ass_subtitle_path) else None,
         verse_data=verse_data,
         audio_data=audio_data,
-        clean_video=True
+        clean_video=False
     )
     if not verified:
         failed_pass = audit_report.get("failed_pass", "Unknown")

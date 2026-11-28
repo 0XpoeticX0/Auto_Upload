@@ -578,14 +578,14 @@ def verify_full_video_3x(
     verse_data: dict = None,
     audio_data: dict = None,
     temp_dir: str = None,
-    clean_video: bool = True
+    clean_video: bool = False
 ) -> tuple[bool, dict]:
     """
     Executes the comprehensive Gemini Re-Verification Pipeline on the final rendered video:
     - Pass 1: Religious & Contextual Truth (Zero Misinformation)
     - Pass 2: Shariah Visual Compliance & Defect Detection (Zero Non-Halal)
     - Pass 3: Production Perfection & Audio/Video Stream Integrity (Zero Video Mistakes)
-    - Pass 4: Rendered Video Subtitle-to-Ayah Verification (skipped in clean video mode)
+    - Pass 4: Rendered Video Subtitle-to-Ayah Verification (audits centered English subtitles)
 
     Returns (is_approved: bool, report: dict).
     Only returns True if ALL PASSES clear with 100% compliance.
